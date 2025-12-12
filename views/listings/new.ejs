@@ -5,15 +5,17 @@
   <div class = "col-8 offset-2">
     <br><br>
       <h3>Create a New Listing</h3>
-  <form method="POST" action="/listings">
+  <form method="POST" action="/listings" novalidate class ="needs-validation">
     <div class="mb-3">
       <label for="title"> Title </label>
       <input
         name="listing[title]"
-        placeholder="enter title"
+        placeholder="Enter title"
         type="text"
         class="form-control"
+        required
       />
+      <div class="valid-feedback"> Looks good!</div>
     </div>
 
     <div class="mb-3">
@@ -22,14 +24,17 @@
         name="listing[description]"
         placeholder="Enter Description"
         class="form-control"
+        required
       ></textarea>
+      <div class="invalid-feedback"> Please Enter Short Description</div>
+
     </div>
 
     <div class="mb-3">
       <label for="image"> Image </label>
       <input
         name="listing[image]"
-        placeholder="enter image URL/Link"
+        placeholder="Enter image URL/Link"
         type="text"
         class="form-control"
       />
@@ -40,10 +45,13 @@
       <label for="price"> Price </label>
       <input
         name="listing[price]"
-        placeholder="enter price"
+        placeholder="Enter price"
         type="number"
         class="form-control"
+        required
       />
+            <div class="invalid-feedback"> Price Should be Valid</div>
+
     </div>
 
     <div class="mb-3 col-md-8">
@@ -51,10 +59,13 @@
 
       <input
         name="listing[country]"
-        placeholder="enter country"
+        placeholder="Enter country"
         type="text"
         class="form-control"
+        required
       />
+          <div class="invalid-feedback"> Country Should be Valid</div>
+
     </div>
     </div>
 
@@ -62,10 +73,13 @@
       <label for="location"> Location </label>
       <input
         name="listing[location]"
-        placeholder="enter location"
+        placeholder="Enter Location"
         type="text"
         class="form-control"
+        required
       />
+      <div class="invalid-feedback"> Location Should be Valid</div>
+
     </div>
     <br />
     <button class="btn btn-dark add-btn">Add</button>
