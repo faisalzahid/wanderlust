@@ -1,36 +1,75 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Wanderlust</title>
-  </head>
-  <body>
-    <h3>Edit your Listing</h3>
-    <form method="POST" action="/listings/<%= listing._id %>?_method=PUT">
-      <input name="listing[title]" value="<%= listing.title %>" type="text" />
-      <br /><br />
-      <textarea name="listing[description]">
-<%= listing.description %></textarea
-      >
-      <br /><br />
-      <input name="listing[image]" value="<%= listing.image %>" type="text" />
-      <br /><br />
-      <input name="listing[price]" value="<%= listing.price %>" type="number" />
-      <br /><br />
-      <input
-        name="listing[country]"
-        value="<%= listing.country %>"
-        type="text"
-      />
-      <br /><br />
-      <input
-        name="listing[location]"
-        value="<%= listing.location %>"
-        type="text"
-      />
-      <br /><br />
-      <button>Edit</button>
-    </form>
-  </body>
-</html>
+<%- layout("/layouts/boilerplate.ejs") %>
+<body>
+  <br /><br />
+  <div class="row">
+    <div class="col-8 offset-2">
+      <h3>Edit your Listing</h3>
+      <form method="POST" action="/listings/<%= listing._id %>?_method=PUT">
+        <div class="mb-3">
+          <label> Title </label>
+          <input
+            name="listing[title]"
+            value="<%= listing.title %>"
+            type="text"
+            class="form-control"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label> Description </label>
+          <textarea name="listing[description]" class="form-control">
+ <%= listing.description %>  </textarea
+          >
+        </div>
+
+        <div class="mb-3">
+          <label> Image </label>
+
+          <input
+            name="listing[image]"
+            value="<%= listing.image %>"
+            type="text"
+            class="form-control"
+          />
+        </div>
+
+        <div class="row">
+          <Div class="mb-3 col-md-4">
+            <label> Price </label>
+
+            <input
+              name="listing[price]"
+              value="<%= listing.price %>"
+              type="number"
+              class="form-control"
+            />
+          </Div>
+
+          <Div class="mb-3 col-md-8">
+            <label> Location </label>
+
+            <input
+              name="listing[location]"
+              value="<%= listing.location %>"
+              type="text"
+              class="form-control"
+            />
+          </Div>
+        </div>
+
+        <Div class="mb-3">
+          <label> Country </label>
+          <input
+            name="listing[country]"
+            value="<%= listing.country %>"
+            type="text"
+            class="form-control"
+          />
+        </Div>
+
+        <button class="edit-btn">Edit</button>
+        <br /><br />
+      </form>
+    </div>
+  </div>
+</body>
